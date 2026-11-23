@@ -4,14 +4,14 @@
 
 ## Primary Pages
 
-- [Home](https://cvbliss.in/): Resume building platform overview and product entry points.
-- [Resume Builder](https://cvbliss.in/resume): Create and edit a professional resume.
-- [Improve CV](https://cvbliss.in/improve-cv): Analyze and improve an existing resume.
-- [Cover Letter Builder](https://cvbliss.in/cover-letter): Create and improve cover letters.
-- [Resume Templates](https://cvbliss.in/templates): Browse available resume and cover letter templates.
-- [Career Blog](https://cvbliss.in/interview): Read interview, resume, and career guidance articles.
-- [Plans](https://cvbliss.in/plans): View available product plans.
-- [Contact](https://cvbliss.in/contact): Contact the Cvbliss team.
+- [Home](https://cvbliss.com/): Resume building platform overview and product entry points.
+- [Resume Builder](https://cvbliss.com/resume): Create and edit a professional resume.
+- [Improve CV](https://cvbliss.com/improve-cv): Analyze and improve an existing resume.
+- [Cover Letter Builder](https://cvbliss.com/cover-letter): Create and improve cover letters.
+- [Resume Templates](https://cvbliss.com/templates): Browse available resume and cover letter templates.
+- [Career Blog](https://cvbliss.com/interview): Read interview, resume, and career guidance articles.
+- [Plans](https://cvbliss.com/plans): View available product plans.
+- [Contact](https://cvbliss.com/contact): Contact the Cvbliss team.
 
 ## Content Guidance
 
@@ -21,5 +21,5 @@
 
 ## Site Map
 
-- [XML Sitemap](https://cvbliss.in/sitemap.xml)
-- [Robots.txt](https://cvbliss.in/robots.txt)
+- [XML Sitemap](https://cvbliss.com/sitemap.xml)
+- [Robots.txt](https://cvbliss.com/robots.txt)

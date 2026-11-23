@@ -10,14 +10,20 @@ class CanonicalHost
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $preferredHost = parse_url((string) config('app.url'), PHP_URL_HOST) ?: env('APP_CANONICAL_HOST');
+        $preferredHost = parse_url((string) config('app.url'), PHP_URL_HOST)
+            ?: env('APP_CANONICAL_HOST', 'cvbliss.com');
 
         if (! $preferredHost || app()->environment('local', 'testing')) {
             return $next($request);
         }
 
         $host = $request->getHost();
-        $isCvblissVariant = in_array($host, ['cvbliss.in', 'www.cvbliss.in'], true);
+        $isCvblissVariant = in_array($host, [
+            'cvbliss.in',
+            'www.cvbliss.in',
+            'cvbliss.com',
+            'www.cvbliss.com',
+        ], true);
 
         if ($isCvblissVariant && $host !== $preferredHost) {
             $url = 'https://'.$preferredHost.$request->getRequestUri();

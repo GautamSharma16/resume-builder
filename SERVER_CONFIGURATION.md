@@ -4,14 +4,14 @@ The application includes Laravel middleware for canonical host redirects, HSTS o
 
 ## Preferred Domain
 
-Use `https://cvbliss.in` as the preferred origin and set:
+Use `https://cvbliss.com` as the preferred origin and set:
 
 ```env
-APP_URL=https://cvbliss.in
-APP_CANONICAL_HOST=cvbliss.in
+APP_URL=https://cvbliss.com
+APP_CANONICAL_HOST=cvbliss.com
 ```
 
-Redirect `https://www.cvbliss.in/*` to `https://cvbliss.in/*` with a permanent `301`. The Apache `.htaccess` file includes this rule for Apache deployments.
+Redirect `https://www.cvbliss.com/*` and both `cvbliss.in` host variants to `https://cvbliss.com/*` with a permanent `301`. The Apache `.htaccess` file includes these rules for Apache deployments.
 
 ## HSTS
 

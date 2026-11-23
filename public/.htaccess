@@ -6,8 +6,10 @@
     RewriteEngine On
 
     # Preferred HTTPS host for production.
-    RewriteCond %{HTTP_HOST} ^www\.cvbliss\.in$ [NC]
-    RewriteRule ^ https://cvbliss.in%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?cvbliss\.in$ [NC]
+    RewriteRule ^ https://cvbliss.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^www\.cvbliss\.com$ [NC]
+    RewriteRule ^ https://cvbliss.com%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

@@ -80,7 +80,7 @@ class SeoConfigurationTest extends TestCase
         $this->assertStringContainsString('Disallow: /admin', $robotsContent);
         $this->assertStringContainsString('Disallow: /dashboard', $robotsContent);
         $this->assertStringContainsString('Disallow: /profile', $robotsContent);
-        $this->assertStringContainsString('Sitemap: https://cvbliss.in/sitemap.xml', $robotsContent);
+        $this->assertStringContainsString('Sitemap: https://cvbliss.com/sitemap.xml', $robotsContent);
     }
 
     public function test_privacy_and_terms_title_tags_are_optimized(): void
