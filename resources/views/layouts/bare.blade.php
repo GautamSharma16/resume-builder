@@ -32,7 +32,7 @@
         <meta name="robots" content="noindex, nofollow">
     @endif
     @stack('structured-data')
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="icon" type="image/webp" href="{{ asset('cvbliss-logo.webp') }}">
 
     {{-- Prevent any scrollbars at the HTML level for the full-screen builder --}}
     <style>

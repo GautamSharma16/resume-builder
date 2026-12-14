@@ -23,7 +23,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>@yield('title') | {{ config('app.name', 'Resume Builder') }}</title>
         <meta name="robots" content="noindex, nofollow">
-        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+        <link rel="icon" type="image/webp" href="{{ asset('cvbliss-logo.webp') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
