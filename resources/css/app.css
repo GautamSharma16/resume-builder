@@ -13,8 +13,8 @@
     }
 
     .cvb-logo-nav {
-        height: clamp(44px, 5vw, 110px);
-        max-width: clamp(112px, 18vw, 156px);
+        height: clamp(46px, 5.2vw, 112px);
+        max-width: clamp(120px, 19vw, 168px);
     }
 
     .cvb-logo-drawer {

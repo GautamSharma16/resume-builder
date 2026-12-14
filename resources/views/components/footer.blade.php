@@ -24,13 +24,13 @@
         display: flex;
         align-items: center;
         text-decoration: none;
-        min-height: 64px;
+        min-height: 72px;
     }
     .ft-logo img {
         display: block;
-        height: clamp(48px, 5vw, 64px);
+        height: clamp(52px, 5.5vw, 70px);
         width: auto;
-        max-width: min(210px, 58vw);
+        max-width: min(230px, 58vw);
         object-fit: contain;
         transition: opacity .2s;
     }
@@ -172,7 +172,7 @@
     <!-- Top bar: Logo left, Social icons right -->
     <div class="ft-topbar">
         <a href="{{ route('home') }}" class="ft-logo">
-            <img src="{{ asset('cvbliss-logo.webp') }}?v=2" alt="Cvbliss Logo" class="cvb-logo" width="210" height="64" fetchpriority="high" decoding="async">
+            <img src="{{ asset('footer white logo.png') }}?v=1" alt="Cvbliss Logo" class="cvb-logo" width="210" height="64" fetchpriority="high" decoding="async">
         </a>
 
         <div class="ft-socials">
