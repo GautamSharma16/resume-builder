@@ -24,13 +24,13 @@
         display: flex;
         align-items: center;
         text-decoration: none;
-        min-height: 72px;
+        min-height: 80px;
     }
     .ft-logo img {
         display: block;
-        height: clamp(52px, 5.5vw, 70px);
+        height: clamp(58px, 6vw, 78px);
         width: auto;
-        max-width: min(230px, 58vw);
+        max-width: min(250px, 58vw);
         object-fit: contain;
         transition: opacity .2s;
     }
