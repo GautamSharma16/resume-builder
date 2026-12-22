@@ -196,6 +196,17 @@
                 gap: 0.5rem;
             }
 
+            .rp-topbar-logo img.cvb-logo {
+                display: block;
+                width: 280px !important;
+                height: auto !important;
+                max-width: 280px !important;
+                max-height: 72px !important;
+                object-fit: contain;
+                object-position: left center;
+                flex: 0 0 280px;
+            }
+
             .rp-topbar-logo svg {
                 color: var(--blue);
             }
@@ -2529,9 +2540,11 @@
                 }
 
                 .rp-topbar-logo img {
-                    width: clamp(170px, 48vw, 220px) !important;
+                    width: 170px !important;
                     height: auto !important;
-                    max-height: 60px !important;
+                    max-width: 170px !important;
+                    max-height: 52px !important;
+                    flex: 0 0 170px;
                 }
 
                 /* Preview topbar on very small screens */
