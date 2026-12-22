@@ -34,9 +34,10 @@
     @stack('structured-data')
     <link rel="icon" type="image/webp" href="{{ asset('cvbliss-logo.webp') }}">
 
-    {{-- Prevent any scrollbars at the HTML level for the full-screen builder --}}
+    {{-- Keep the public resume-maker content crawlable while builder mode remains full-screen. --}}
     <style>
-        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+        html, body { margin: 0; padding: 0; min-height: 100%; }
+        body.is-builder { height: 100%; overflow: hidden; }
     </style>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])

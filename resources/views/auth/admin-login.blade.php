@@ -69,9 +69,9 @@
     }
     
     .lp-logo img {
-        height: clamp(52px, 7vw, 72px);
-        width: auto;
-        max-width: min(161px, 70vw);
+        width: clamp(220px, 28vw, 340px);
+        height: auto;
+        max-height: 76px;
         object-fit: contain;
         filter: brightness(1.2);
     }

@@ -28,11 +28,17 @@
     }
     .ft-logo img {
         display: block;
-        height: clamp(58px, 6vw, 78px);
-        width: auto;
-        max-width: min(250px, 58vw);
+        width: clamp(220px, 28vw, 340px);
+        height: auto;
+        max-height: 76px;
         object-fit: contain;
         transition: opacity .2s;
+    }
+    @media (max-width: 480px) {
+        .ft-logo img {
+            width: clamp(170px, 48vw, 220px);
+            max-height: 60px;
+        }
     }
     .ft-logo:hover img { opacity: .8; }
 

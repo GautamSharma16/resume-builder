@@ -68,9 +68,9 @@
     }
     
     .lp-logo img {
-        height: clamp(64px, 8vw, 92px);
-        width: auto;
-        max-width: min(161px, 72vw);
+        width: clamp(220px, 28vw, 340px);
+        height: auto;
+        max-height: 76px;
         object-fit: contain;
         filter: brightness(1.28) contrast(1.08) drop-shadow(0 6px 20px rgba(37,99,235,0.35));
         /* background: rgba(255, 255, 255, 0.08); */
@@ -332,9 +332,9 @@
     }
     .mobile-brand { display: none; margin-bottom: 1rem; }
     .mobile-brand img {
-        height: clamp(58px, 12vw, 90px);
-        width: auto;
-        max-width: min(220px, 72vw);
+        width: clamp(220px, 28vw, 340px);
+        height: auto;
+        max-height: 76px;
         object-fit: contain;
         
         border-radius: 12px;

@@ -23,9 +23,9 @@
         ],
     ];
     $activeMeta = $categoryMeta[$resumeCategory] ?? [
-        'title' => 'AI Resume Maker | Build Your Resume Online - CvBliss',
-        'desc'  => 'Create your resume online with CvBliss. Follow guided sections, add your skills and experience, and use AI support to build an ATS-friendly resume.',
-        'keywords' => 'Resume Builder Online, Online Resume Maker, AI Resume Builder, AI Resume Maker, Resume Maker, CV Maker Online, ATS Friendly Resume Builder, Professional Resume Builder, Create Resume Online, CvBliss Resume Creator',
+        'title' => 'Online Resume Maker & CV Maker | CvBliss',
+        'desc'  => 'Build your resume online with CvBliss. Add your skills and experience, choose a professional template, and shape your CV with AI guidance.',
+        'keywords' => 'Online Resume Maker, Resume Maker, CV Maker Online, AI Resume Maker, Resume Builder Online, Professional Resume Builder, ATS Friendly Resume Builder, AI Resume Builder, Resume Builder for Freshers, Resume Builder for Experienced',
         'h1' => 'Create Your Resume Online with AI Guidance',
     ];
     if ($resumeCategory === null && request()->routeIs('resume-maker')) {
@@ -38,6 +38,25 @@
 @section('title', $activeMeta['title'])
 @section('meta_description', $activeMeta['desc'])
 @section('meta_keywords', $activeMeta['keywords'])
+
+@push('structured-data')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'CvBliss Online Resume Maker',
+            'url' => route('resume-maker'),
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem' => 'Web',
+            'description' => $activeMeta['desc'],
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'INR',
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     @php
@@ -122,9 +141,17 @@
                 display: none !important;
             }
 
+            body.is-builder .rp-intro-strip {
+                display: none;
+            }
+
+            body.is-builder .rp-bottom-cta {
+                display: none;
+            }
+
             body {
                 font-family: var(--font-body);
-                background: var(--surface);
+                background: linear-gradient(180deg, #f8f9ff 0%, #eef1ff 100%);
                 color: var(--ink);
                 -webkit-font-smoothing: antialiased;
             }
@@ -136,7 +163,12 @@
                 height: 100vh;
                 display: flex;
                 flex-direction: column;
-                background: var(--surface);
+                background: transparent;
+            }
+
+            body:not(.is-builder) .rp-root {
+                height: auto;
+                min-height: 100vh;
             }
 
             /* ══════════════════════════════════════════
@@ -144,13 +176,13 @@
                     ══════════════════════════════════════════ */
             .rp-topbar {
                 flex-shrink: 0;
-                height: 56px;
+                min-height: 104px;
                 background: var(--white);
-                border-bottom: 1px solid var(--border);
+                border-bottom: 1px solid #e3e7fb;
                 display: flex;
                 align-items: center;
-                padding: 0 1.5rem;
-                gap: 0.75rem;
+                padding: 14px clamp(1rem, 2vw, 2rem);
+                gap: 16px;
                 z-index: 10;
             }
 
@@ -182,87 +214,292 @@
                 display: none;
             }
 
+            .rp-topbar-actions {
+                gap: 14px !important;
+                align-items: center;
+            }
+
+            .rp-home-link,
+            .rp-login-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                font-size: 16px !important;
+                font-weight: 800 !important;
+                letter-spacing: .2px;
+                border-radius: 999px !important;
+                transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            }
+
+            .rp-home-link {
+                min-height: 60px;
+                min-width: 150px;
+                padding: 0 42px;
+                border: 1.8px solid #cbd4ff;
+                background: #f5f6ff;
+                color: #20266f !important;
+                box-shadow: 0 5px 14px rgba(21, 48, 232, .12);
+            }
+
+            .rp-login-link {
+                min-height: 64px;
+                min-width: 170px;
+                padding: 0 42px;
+                border: 1px solid #4938db;
+                background: linear-gradient(115deg, #1530e8 0%, #6538d5 100%);
+                color: #fff !important;
+                box-shadow: 0 8px 20px rgba(49, 48, 190, .32), inset 0 1px 0 rgba(255, 255, 255, .22);
+            }
+
+            .rp-home-link:hover,
+            .rp-login-link:hover {
+                transform: translateY(-2px);
+            }
+
+            .rp-intro-strip {
+                padding: 16px clamp(16px, 2.5vw, 32px);
+                background: linear-gradient(90deg, #1b2a9e, #7236d6);
+                color: #fff;
+            }
+
+            .rp-intro-strip h2 {
+                margin: 0 0 7px;
+                color: #fff;
+                font-size: clamp(20px, 1.8vw, 25px);
+                line-height: 1.2;
+                font-weight: 800;
+            }
+
+            .rp-intro-copy {
+                max-width: none;
+                margin: 8px 0 0;
+                padding: 18px 20px;
+                border: 1px solid rgba(255, 255, 255, .3);
+                border-left: 5px solid #fff;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, .13);
+                color: #fff;
+                font-size: clamp(14px, 1.05vw, 16px);
+                font-weight: 500;
+                line-height: 1.5;
+                box-shadow: 0 8px 22px rgba(16, 18, 63, .12);
+            }
+
+            .rp-intro-copy strong {
+                color: #fff;
+                font-weight: 800;
+                text-decoration: underline;
+                text-decoration-color: rgba(255, 255, 255, .65);
+                text-decoration-thickness: 2px;
+                text-underline-offset: 3px;
+            }
+
             /* ══════════════════════════════════════════
                        ONBOARDING
                     ══════════════════════════════════════════ */
             .rp-onboarding {
-                flex: 1;
+                flex: 0 0 auto;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                padding: 2rem;
+                min-height: 0;
+                padding: 22px 18px 6px;
+                transform: none;
                 animation: rpFadeIn 0.4s ease-out;
             }
 
             .rp-onboarding h1 {
-                font-family: var(--font-display);
-                font-size: clamp(1.5rem, 6vw, 2.75rem);
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: clamp(25px, 2.8vw, 38px);
                 color: var(--navy);
-                margin-bottom: 0.75rem;
-                margin-top: 40px;
-                font-weight: 400;
+                margin: 0 0 8px;
+                font-weight: 700;
                 text-align: center;
             }
 
             .rp-onboarding .ob-sub {
                 color: var(--muted);
                 font-size: 1rem;
-                margin-bottom: 3rem;
+                margin: 0 0 7px;
                 text-align: center;
             }
 
             .ob-cards {
                 display: flex;
-                gap: 1.5rem;
+                gap: 18px;
                 flex-wrap: wrap;
                 justify-content: center;
                 width: 100%;
-                max-width: 760px;
+                max-width: 1160px;
+                padding: 0 0 18px;
+                align-items: center;
             }
 
             .ob-card {
                 background: var(--white);
-                border: 1.5px solid var(--border);
-                border-radius: var(--r-2xl);
-                padding: 2.5rem 2rem;
-                flex: 1;
-                min-width: 280px;
-                max-width: 340px;
+                border: 1.5px solid #24286b;
+                border-radius: 999px;
+                padding: 17px 22px;
+                flex: 1 1 0;
+                min-width: 0;
+                max-width: 540px;
+                min-height: 0;
                 cursor: pointer;
                 transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
                 text-align: center;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            }
-
-            .ob-card:hover {
-                border-color: var(--blue);
-                box-shadow: 0 12px 32px -4px rgba(59, 130, 246, 0.14);
-                transform: translateY(-4px);
-            }
-
-            .ob-icon {
-                width: 72px;
-                height: 72px;
-                background: var(--blue-light);
-                border-radius: var(--r-xl);
+                box-shadow: 0 5px 12px rgba(21, 48, 232, .08);
+                color: var(--navy);
+                font-size: clamp(16px, 1.65vw, 21px);
+                font-weight: 700;
+                line-height: 1.2;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                margin: 0 auto 1.5rem;
+                gap: 14px;
+            }
+
+            .ob-card:hover {
+                border-color: #24286b;
+                box-shadow: 0 12px 32px -4px rgba(59, 130, 246, 0.14);
+                transform: translateY(-1px);
+            }
+
+            .ob-icon {
+                display: none;
             }
 
             .ob-card h3 {
-                font-size: 1.05rem;
-                font-weight: 700;
-                color: var(--navy);
-                margin-bottom: 0.5rem;
+                margin: 0;
+                color: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+                text-align: center;
             }
 
             .ob-card p {
-                font-size: 0.875rem;
-                color: var(--muted);
-                line-height: 1.6;
+                display: none;
+            }
+
+            .ob-card::after {
+                content: '→';
+                margin-left: 0;
+                font-size: 1.08em;
+                line-height: 1;
+                font-weight: 600;
+            }
+
+            .ob-card:nth-child(2) {
+                border-color: #1716b9;
+                background: #1716b9;
+                color: #fff;
+                box-shadow: 0 7px 15px rgba(23, 22, 185, .22);
+            }
+
+            .rp-seo-content {
+                width: 100%;
+                background: transparent;
+                padding: 11px 40px 32px;
+            }
+
+            .rp-seo-column {
+                max-width: none;
+                margin: 0 auto;
+                column-count: 2;
+                column-gap: 10px;
+            }
+
+            .rp-seo-column h2 {
+                margin: 18px 0 7px;
+                padding-left: 12px;
+                border-left: 4px solid var(--blue);
+                color: var(--blue);
+                font-size: 21px;
+                font-weight: 800;
+                line-height: 1.25;
+                break-after: avoid;
+            }
+
+            .rp-seo-column h2:first-child {
+                margin-top: 0;
+            }
+
+            .rp-seo-column h2:nth-of-type(4) {
+                break-before: column;
+            }
+
+            .rp-seo-column p {
+                color: #2b2f5e;
+                font-size: 15px;
+                line-height: 1.5;
+                margin: 0 0 8px;
+                break-inside: avoid;
+            }
+
+            .rp-seo-faq strong {
+                display: block;
+                margin-top: 8px;
+                color: var(--navy);
+            }
+
+            .rp-bottom-cta {
+                width: calc(100% - 102px);
+                margin-top: 22px;
+                margin-left: 51px;
+                margin-bottom: 32px;
+                padding: 34px 24px 32px;
+                border-radius: 22px;
+                background: linear-gradient(110deg, #202b9f 0%, #7134d5 100%);
+                color: #fff;
+                text-align: center;
+            }
+
+            .rp-bottom-cta h2 {
+                margin: 0 0 12px;
+                color: #fff;
+                font-size: clamp(24px, 2.4vw, 34px);
+                line-height: 1.2;
+                font-weight: 800;
+            }
+
+            .rp-bottom-cta p {
+                margin: 0 0 26px;
+                color: #f0edff;
+                font-size: clamp(15px, 1.35vw, 18px);
+                line-height: 1.5;
+            }
+
+            .rp-bottom-cta-actions {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .rp-bottom-cta-actions button {
+                min-height: 56px;
+                padding: 0 28px;
+                border-radius: 999px;
+                font: 700 16px "Segoe UI", Arial, sans-serif;
+                cursor: pointer;
+            }
+
+            .rp-bottom-upload {
+                border: 1px solid #fff;
+                background: #fff;
+                color: #171a45;
+            }
+
+            .rp-bottom-start {
+                border: 1.5px solid rgba(255, 255, 255, .95);
+                background: transparent;
+                color: #fff;
+            }
+
+            body.is-builder .rp-seo-content {
+                display: none;
             }
 
             /* ══════════════════════════════════════════
@@ -2107,13 +2344,102 @@
                 }
 
                 .rp-onboarding {
-                    padding: 2rem 1.25rem 4rem !important;
+                    padding: 14px 20px 6px !important;
                     justify-content: flex-start !important;
+                    transform: none;
                 }
 
                 .ob-card {
-                    padding: 1.25rem;
+                    padding: 12px 18px;
                     width: 100%;
+                    flex: 1 1 100%;
+                    max-width: 540px;
+                }
+
+                .rp-intro-strip {
+                    padding: 12px 16px;
+                }
+
+                .rp-intro-strip h2 {
+                    font-size: 18px;
+                    line-height: 1.2;
+                }
+
+                .rp-intro-copy {
+                    padding: 10px 12px;
+                    font-size: 11px;
+                    line-height: 1.45;
+                }
+
+                .rp-onboarding h1 {
+                    font-size: 22px;
+                    line-height: 1.2;
+                    margin-bottom: 4px;
+                }
+
+                .rp-onboarding .ob-sub {
+                    font-size: 13px;
+                    line-height: 1.3;
+                    margin-bottom: 4px;
+                }
+
+                .rp-onboarding #resume-autofill-status:empty {
+                    display: none;
+                }
+
+                .rp-seo-column {
+                    column-count: 1;
+                }
+
+                .rp-seo-column h2:nth-of-type(4) {
+                    break-before: auto;
+                }
+
+                .rp-seo-column h2 {
+                    font-size: 17px;
+                }
+
+                .rp-seo-column p {
+                    font-size: 13px;
+                }
+
+                .rp-seo-content {
+                    padding: 24px 18px;
+                }
+
+                .rp-bottom-cta {
+                    padding: 28px 18px;
+                    border-radius: 18px;
+                    margin-bottom: 20px;
+                }
+
+                .rp-bottom-cta-actions {
+                    flex-direction: column;
+                }
+
+                .rp-bottom-cta-actions button {
+                    width: 100%;
+                    max-width: 320px;
+                    min-height: 52px;
+                }
+
+                .rp-bottom-cta {
+                    width: calc(100% - 32px);
+                    margin-left: 16px;
+                }
+
+                .rp-home-link {
+                    min-height: 44px;
+                    min-width: 112px;
+                    padding: 0 24px;
+                    font-size: 14px !important;
+                }
+
+                .rp-login-link {
+                    min-height: 46px;
+                    min-width: 124px;
+                    padding: 0 26px;
+                    font-size: 14px !important;
                 }
 
                 /* Step nav */
@@ -2183,12 +2509,29 @@
 
                 /* Topbar */
                 .rp-topbar {
-                    height: 48px !important;
-                    padding: 0 12px !important;
+                    min-height: 109px !important;
+                    flex-wrap: wrap;
+                    align-content: center;
+                    padding: 2px 16px !important;
+                    gap: 4px 0;
+                }
+
+                .rp-topbar-logo {
+                    flex: 0 0 100%;
+                    height: 52px;
+                    align-items: center;
+                }
+
+                .rp-topbar-actions {
+                    flex: 0 0 100%;
+                    justify-content: flex-start;
+                    gap: 8px !important;
                 }
 
                 .rp-topbar-logo img {
-                    height: clamp(38px, 12vw, 46px) !important;
+                    width: clamp(170px, 48vw, 220px) !important;
+                    height: auto !important;
+                    max-height: 60px !important;
                 }
 
                 /* Preview topbar on very small screens */
@@ -2301,21 +2644,25 @@
         <header class="rp-topbar" style="position: relative; z-index: 100;">
             <a href="{{ route('home') }}" class="rp-topbar-logo">
                 <img src="{{ asset('cvbliss-logo.webp') }}" alt="Cvbliss" class="cvb-logo"
-                    style="height: clamp(42px, 5vw, 52px); width: auto; max-width: 150px;">
+                    fetchpriority="high" decoding="async">
             </a>
             <div style="flex: 1;"></div>
-            <div class="rp-topbar-actions" style="display: flex; gap: 0.75rem; align-items: center;">
+            <div class="rp-topbar-actions" style="display: flex;">
                 <a href="{{ route('home') }}"
-                    style="text-decoration: none; font-size: 0.75rem; color: var(--ink); font-weight: 600;">Home</a>
+                    class="rp-home-link">Home</a>
                 @guest
-                    <a href="{{ route('login') }}" class="btn"
-                        style="padding: 0.4rem 0.8rem; font-size: 0.75rem; background: var(--navy); color: #fff; border-radius: 8px;">Login</a>
+                    <a href="{{ route('login') }}" class="rp-login-link">Login</a>
                 @endguest
             </div>
         </header>
 
+        <section class="rp-intro-strip">
+            <h2>Create an ATS Resume That Recruiters Actually See</h2>
+            <p class="rp-intro-copy">Use our <strong>CV maker online</strong> to build an <strong>ATS resume</strong> in minutes with <strong>ATS friendly resume templates</strong> and professional resume templates. Start from a sample basic resume, edit it in <strong>resume Word format</strong>, and download a polished file ready to send. Then follow our <strong>ATS resume checker</strong> tips to review it before you apply.</p>
+        </section>
+
         {{-- ══ ONBOARDING ══ --}}
-        <div id="rp-onboarding-view" class="rp-onboarding" style="padding: 6rem 1.5rem 4rem;">
+        <div id="rp-onboarding-view" class="rp-onboarding">
             <h1>{{ $activeMeta['h1'] }}</h1>
             <p class="ob-sub">Choose how you'd like to get started</p>
             <div class="ob-cards">
@@ -2348,6 +2695,43 @@
             </div>
             <p id="resume-autofill-status" style="margin-top:2rem;color:var(--muted);font-size:0.875rem;"></p>
         </div>
+
+        <section class="rp-seo-content" aria-label="Resume maker information">
+            <div class="rp-seo-column">
+                <h2>Create an ATS Resume in Minutes</h2>
+                <p>Build a clear, professional <strong>ATS resume</strong> with CVBliss. Start from scratch or upload your existing resume, add your experience, and download your finished file in Word or PDF format.</p>
+
+                <h2>ATS Friendly Resume Templates</h2>
+                <p>Choose from <strong>ATS friendly resume templates</strong> made with simple layouts, readable fonts, and standard headings. Add your details and keep your resume easy for recruiters and applicant tracking systems to read.</p>
+
+                <h2>Resume Word Format and Sample Basic Resume</h2>
+                <p>Need a starting point? Use a <strong>sample basic resume</strong> structure with contact details, summary, work experience, education, and skills. Edit your resume online and download it in <strong>Resume Word</strong> format or PDF.</p>
+
+                <h2>ATS Resume Checker and ATS CV Checker: Quick Tips</h2>
+                <p>Before applying, review your resume like an <strong>ATS resume checker</strong> or <strong>ATS CV checker</strong>: use standard headings, include relevant job-description keywords, and avoid complex tables or graphics.</p>
+
+                <h2>Frequently Asked Questions</h2>
+                <div class="rp-seo-faq">
+                    <strong>What is an ATS resume?</strong>
+                    <p>A resume with clear formatting and headings that applicant tracking systems can read accurately.</p>
+                    <strong>Are the templates ATS friendly?</strong>
+                    <p>CVBliss templates use a simple, readable structure designed to help your information parse clearly.</p>
+                    <strong>Can I download my resume in Word?</strong>
+                    <p>Yes. Download your resume in Word or PDF format.</p>
+                    <strong>How can I check my resume for ATS issues?</strong>
+                    <p>Match relevant job keywords, use standard headings, keep the layout simple, and test the text by copying it into a plain-text editor.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rp-bottom-cta" aria-labelledby="rp-bottom-cta-title">
+            <h2 id="rp-bottom-cta-title">Ready to create your resume?</h2>
+            <p>Choose the path that works best for you and get started with CVBliss.</p>
+            <div class="rp-bottom-cta-actions">
+                <button class="rp-bottom-upload" type="button" onclick="document.getElementById('resume-autofill-file').click()">Upload your resume</button>
+                <button class="rp-bottom-start" type="button" onclick="startFromScratch()">Start from scratch</button>
+            </div>
+        </section>
 
         <div id="resume-scan-overlay" class="loading-overlay" style="display:none;">
             <div class="scan-card">

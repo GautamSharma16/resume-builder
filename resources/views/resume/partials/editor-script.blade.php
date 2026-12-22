@@ -600,6 +600,31 @@
             || /\{\{#if\s+[a-z0-9_.]+\s*\}\}/i.test(html)
             || /\{\{\s*\$resume|\{\{\s*\$(name|last_name|job_title|designation|email|mobile|location|summary|skills|experience|education|projects|social_links|linkedin|portfolio|link|profile_image)|@@foreach\s*\(\s*\$resume/i.test(html);
     }
+    function ensureDesignationPlaceholder(html) {
+        const designation = state.designation || state.job_title || '';
+        if (!hasSectionData(designation)) return String(html || '');
+
+        let output = String(html || '');
+        const hasDesignationToken = /@\{\{\s*(?:designation|job_title)\s*\}\}|\[\[(?:designation|job_title)\]\]/i.test(output)
+            || /@\{\{\s*\$resume\[['"](?:designation|job_title)['"]\]\s*\}\}/i.test(output);
+        if (hasDesignationToken) return output;
+
+        // Some custom templates contain a sample role directly below the name.
+        // Replace only the short, uppercase-styled header text so body content is untouched.
+        const headerRolePattern = /(<h1\b[\s\S]*?<\/h1>[\s\S]{0,1400}?<((?:div|p|span)\b[^>]*style=["'][^"']*(?:text-transform\s*:\s*uppercase|letter-spacing\s*:)[^"']*["'][^>]*)>)([^<]{2,160})(<\/\2>)/i;
+        const replacedHeaderRole = output.replace(headerRolePattern, (match, prefix, tag, text, closingTag) => {
+            const plainText = String(text || '').trim();
+            if (!plainText || /^(contact|summary|skills|experience|education|projects|certifications|awards|achievements)$/i.test(plainText)) {
+                return match;
+            }
+            return `${prefix}@{{designation}}${closingTag}`;
+        });
+        if (replacedHeaderRole !== output) return replacedHeaderRole;
+
+        // Templates without a role line receive a consistent designation line after the name.
+        return output.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/i, '$1<p class="tpl-designation" style="margin:6px 0 0;font-size:12px;color:#64748b;">@{{designation}}</p>');
+    }
+
     function editableTemplateShell() {
         return `
             <div class="tpl-resume tpl-uploaded-editable" style="font-family:Inter,Arial,sans-serif;color:#172033;padding:42px;line-height:1.45;">
@@ -662,6 +687,7 @@
         syncLegacy();
         let output = String(template?.html || '');
         output = stripDemoResumeContent(output);
+        output = ensureDesignationPlaceholder(output);
         if (!hasResumePlaceholders(output)) {
             output = editableTemplateShell();
         }
@@ -833,6 +859,7 @@
 
     function renderBasicPreview() {
         const primaryColor = state.primary_color || '#2563eb';
+        const designation = state.designation || state.job_title || '';
         const header = [state.email, state.mobile, state.location].filter(Boolean).join(' · ');
         const socials = [state.linkedin, state.github, state.portfolio || state.link].filter(Boolean).join(' · ');
         const projectsHtml = state.projects.filter(hasSectionData).map(p => {
@@ -850,7 +877,7 @@
                     ${state.profile_image ? `<div style="width:85px; height:85px; border-radius:12px; overflow:hidden; flex-shrink:0; background:#f8fafc; border:1px solid #e2e8f0;"><img src="${state.profile_image}" style="width:100%; height:100%; object-fit:cover;"></div>` : ''}
                     <div style="flex:1;">
                         <h1 style="margin:0 0 6px;font-size:26px;letter-spacing:.5px;text-transform:uppercase;color:${primaryColor};">${esc(fullName() || 'Your Name')}</h1>
-                        ${state.job_title ? `<p style="margin:0 0 4px;font-size:12px;color:#334155;">${esc(state.job_title)}</p>` : ''}
+                        ${designation ? `<p style="margin:0 0 4px;font-size:12px;color:#334155;">${esc(designation)}</p>` : ''}
                         ${header ? `<p style="margin:0;font-size:11px;color:#4b5563;">${esc(header)}</p>` : ''}
                         ${socials ? `<p style="margin:2px 0 0;font-size:11px;color:#4b5563;">${esc(socials)}</p>` : ''}
                     </div>

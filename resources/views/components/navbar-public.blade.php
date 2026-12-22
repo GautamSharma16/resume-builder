@@ -1,4 +1,19 @@
 <!-- Public Navbar (Unauthenticated Users) -->
+@php
+    $resumeReferenceHeader = request()->routeIs('resume.index', 'resume.edit');
+@endphp
+
+@if($resumeReferenceHeader)
+<header class="cvb-resume-header" style="position:relative;z-index:100;">
+    <a href="{{ route('home') }}" aria-label="Cvbliss home">
+        <img src="{{ asset('cvbliss-logo.webp') }}" alt="Cvbliss Logo" class="cvb-logo cvb-logo-nav" width="240" height="64" fetchpriority="high" decoding="async">
+    </a>
+    <div class="cvb-resume-header-actions">
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('login') }}">Login</a>
+    </div>
+</header>
+@else
 <nav x-data="{ open: false, scrolled: false }"
      x-init="scrolled = window.scrollY > 12; window.addEventListener('scroll', () => { scrolled = window.scrollY > 12 })"
      :class="scrolled ? 'bg-white/90 shadow-[0_18px_55px_rgba(15,23,42,0.10)] border-slate-200/80' : 'bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.04)] border-slate-100'"
@@ -10,7 +25,7 @@
                 <a href="{{ route('home') }}" class="group flex items-center gap-2" aria-label="Cvbliss home">
                     <img src="{{ asset('cvbliss-logo.webp') }}"
                          alt="Cvbliss Logo"
-                         class="cvb-logo cvb-logo-nav w-auto transition duration-300 group-hover:scale-[1.03]"
+                         class="cvb-logo cvb-logo-nav transition duration-300 group-hover:scale-[1.03]"
                          fetchpriority="high"
                          decoding="async"
                          width="150"
@@ -149,7 +164,53 @@
         </div>
     </div>
 </nav>
+@endif
 
 <style>
     [x-cloak] { display: none !important; }
+    .cvb-resume-header {
+        min-height: 104px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 14px clamp(1rem, 2vw, 2rem);
+        background: #fff;
+        border-bottom: 1px solid #e3e7fb;
+    }
+    .cvb-resume-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .cvb-resume-header-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 108px;
+        height: 44px;
+        padding: 0 1.25rem;
+        border: 1px solid #c7d2fe;
+        border-radius: 999px;
+        color: #172554;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .cvb-resume-header-actions a:last-child {
+        color: #fff;
+        border-color: transparent;
+        background: linear-gradient(90deg, #2535c4, #5433d3);
+        box-shadow: 0 10px 24px rgba(67, 56, 202, 0.22);
+    }
+    @media (max-width: 480px) {
+        .cvb-resume-header {
+            min-height: 108px;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 10px 16px 8px;
+        }
+        .cvb-resume-header > a { width: 100%; }
+        .cvb-resume-header-actions { width: 100%; gap: 0.5rem; }
+        .cvb-resume-header-actions a { flex: 1; min-width: 0; height: 38px; }
+    }
 </style>
